@@ -13,6 +13,7 @@
 	
 	import LoginoutButton from './Header/LoginoutButton.svelte';
 	import CookiesStatusButton from './Header/CookiesStatusButton.svelte';
+  import UserMessageButton from './Header/UserMessageButton.svelte';
 	import UserProfile from './UserProfile.svelte';
 	import UserManageBtn from './Header/UserManageBtn.svelte';
 	import CookiesManageBtn from './Header/CookiesManageBtn.svelte';
@@ -109,7 +110,7 @@
 		cookieManage.showForm(username);
 	}
 
-    const getUploadImageSetting = async () => {
+  const getUploadImageSetting = async () => {
 		const res = await fetch(`/manage/getUpdateImageSetting`).then((r) => r.json());
 		if (res.type != 'ok') return;
         boardStore.update(s => ({
@@ -189,6 +190,7 @@
 				{#if $userStore.type == 'user'}
 					<CookiesStatusButton />
 				{/if}
+        <UserMessageButton />
 				<button
 					class="flex gap-1 items-center
 					border border-sky-700 dark:border-sky-100

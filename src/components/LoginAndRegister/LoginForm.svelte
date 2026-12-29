@@ -105,8 +105,10 @@
 		if (res.type == 'OK') {
 			const { username, type, createTime, token, cookies } = res.user;
 
-			let usingCookie = cookies.length > 1 ? cookies[0].content : null;
-
+			let usingCookie = cookies.length > 0 ? 
+        {content: cookies[0].content, unreadMsgCount: 0 } : 
+        {content: null, unreadMsgCount: 0 };
+      
 			userStore.set({
 				username,
 				createTime,
