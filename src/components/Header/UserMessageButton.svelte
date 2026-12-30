@@ -1,13 +1,13 @@
 <script>
-  import MessageIcon from "$svgIcon/message.svelte";
-  import { userStore } from '../../store/userStore';
+	import MessageIcon from '$svgIcon/message.svelte';
+	import { userStore } from '../../store/userStore';
 
-  import { createMutation } from '@tanstack/svelte-query';
-  import { onMount } from "svelte";
+	import { createMutation } from '@tanstack/svelte-query';
+	import { onMount } from 'svelte';
 
-  const getMessagesMutation = createMutation({
-    mutationFn: async () => {
-      let headers = {};
+	const getMessagesMutation = createMutation({
+		mutationFn: async () => {
+			let headers = {};
 
 			// 有userStore.token字段则附上
 			if ($userStore.token != null) {
@@ -16,41 +16,43 @@
 				};
 			}
 
-      const res = await fetch(`user/getMessages`, {
+			const res = await fetch(`user/getMessages`, {
 				method: 'GET',
 				headers
 			});
 
-      return await res.json();
-    }
-  });
+			return await res.json();
+		}
+	});
 
-  const getUserMessage = async () => {
-    const res = await $getMessagesMutation.mutateAsync();
+	const getUserMessage = async () => {
+		const res = await $getMessagesMutation.mutateAsync();
 
-    if (res.type != 'ok') {
-      return;
-    }
+		if (res.type != 'ok') {
+			return;
+		}
 
-    // 更新userStore
-    const cookies = Object.assign($userStore.cookies, res.cookies);
-    userStore.update(curr => ({
-      ...curr,
-      cookies,
-      usingCookie: { content: cookies[0].content, unreadMsgCount: cookies[0].unread_msg_count }
-    }));
+		// 更新userStore
+		const cookies = Object.assign($userStore.cookies, res.cookies);
+		userStore.update((curr) => ({
+			...curr,
+			cookies,
+			usingCookie: { content: cookies[0].content, unreadMsgCount: cookies[0].unread_msg_count }
+		}));
 
-    window.localStorage.setItem('user', JSON.stringify($userStore));
-  }
+		window.localStorage.setItem('user', JSON.stringify($userStore));
+	};
 
-  onMount(() => {
-    getUserMessage();
-  });
+	onMount(() => {
+		getUserMessage();
+	});
 </script>
 
-<button class="flex gap-1 items-center
+<button
+	class="flex gap-1 items-center
   bg-teal-200 hover:bg-teal-300 dark:bg-teal-700 hover:dark:bg-teal-600
-  rounded-md px-2 h-[2em]">
-  <MessageIcon />
-  {$userStore.usingCookie.unreadMsgCount > 0 ? $userStore.usingCookie.unreadMsgCount : ''}
+  rounded-md px-2 h-[2em]"
+>
+	<MessageIcon />
+	{$userStore.usingCookie.unreadMsgCount > 0 ? $userStore.usingCookie.unreadMsgCount : ''}
 </button>

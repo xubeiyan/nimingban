@@ -10,10 +10,10 @@
 
 	import { createEventDispatcher, onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	
+
 	import LoginoutButton from './Header/LoginoutButton.svelte';
 	import CookiesStatusButton from './Header/CookiesStatusButton.svelte';
-  import UserMessageButton from './Header/UserMessageButton.svelte';
+	import UserMessageButton from './Header/UserMessageButton.svelte';
 	import UserProfile from './UserProfile.svelte';
 	import UserManageBtn from './Header/UserManageBtn.svelte';
 	import CookiesManageBtn from './Header/CookiesManageBtn.svelte';
@@ -105,65 +105,64 @@
 	};
 
 	// 处理搜索用户饼干
-	const handleSearchUserAllCookies = ({username}) => {
+	const handleSearchUserAllCookies = ({ username }) => {
 		closeHeaderForms();
 		cookieManage.showForm(username);
-	}
+	};
 
-  const getUploadImageSetting = async () => {
+	const getUploadImageSetting = async () => {
 		const res = await fetch(`/manage/getUpdateImageSetting`).then((r) => r.json());
 		if (res.type != 'ok') return;
-        boardStore.update(s => ({
+		boardStore.update((s) => ({
 			...s,
 			upload_image_max_count: res.settings.upload_image_max_count,
-			upload_image_max_size: res.settings.upload_image_max_size,
+			upload_image_max_size: res.settings.upload_image_max_size
 		}));
-	}
+	};
 
-  // 切换标签页时检查用户登录是否过期
-  const visibilityChange = () => {
-    if (document.visibilityState == 'visible') {
-      checkSessionOrLogout();
-    }
-  }
+	// 切换标签页时检查用户登录是否过期
+	const visibilityChange = () => {
+		if (document.visibilityState == 'visible') {
+			checkSessionOrLogout();
+		}
+	};
 
-  // 检查用户是否登录
-  const checkSessionOrLogout = () => {
-    // 如果没有登录，$userStore 应该是空的
-    if ($userStore.username == null) {
-      // console.log("userStore 是空的");
-      return
-    }
-    // 如果已经过期了，则登出
-    if (loginAlreadyExpire($userStore)) {
-      logout();
-    }
-  }
+	// 检查用户是否登录
+	const checkSessionOrLogout = () => {
+		// 如果没有登录，$userStore 应该是空的
+		if ($userStore.username == null) {
+			// console.log("userStore 是空的");
+			return;
+		}
+		// 如果已经过期了，则登出
+		if (loginAlreadyExpire($userStore)) {
+			logout();
+		}
+	};
 
-  // 重建userStore 
-  const restoreUserStore = () => {
-    const userString = window.localStorage.getItem('user')
-    if (userString == null) {
-      return
-    }
-    const userStoreObj = JSON.parse(userString)
-    userStore.set(userStoreObj) 
-  }
+	// 重建userStore
+	const restoreUserStore = () => {
+		const userString = window.localStorage.getItem('user');
+		if (userString == null) {
+			return;
+		}
+		const userStoreObj = JSON.parse(userString);
+		userStore.set(userStoreObj);
+	};
 
 	onMount(() => {
-    // 根据 LocalStorage 重建 userStore
-    restoreUserStore();
+		// 根据 LocalStorage 重建 userStore
+		restoreUserStore();
 		// 获取上传图片的要求
 		getUploadImageSetting();
 		// console.log('get upload settings')
-    checkSessionOrLogout();
-    document.addEventListener('visibilitychange', visibilityChange);
+		checkSessionOrLogout();
+		document.addEventListener('visibilitychange', visibilityChange);
 
-    return () => {
-      document.removeEventListener('visibilitychange', visibilityChange);
-    }
-	})
-
+		return () => {
+			document.removeEventListener('visibilitychange', visibilityChange);
+		};
+	});
 </script>
 
 <nav class="bg-sky-100 dark:bg-sky-950 dark:text-white p-2 flex justify-center z-20 shadow-md">
@@ -176,7 +175,12 @@
 			>
 				<WidgetIcon open={leftNavOpen} />
 			</button>
-			<a href="/" class="{$userStore.username != null ? 'hidden' : 'inline'} md:inline hover:underline underline-offset-4">{siteName}</a>
+			<a
+				href="/"
+				class="{$userStore.username != null
+					? 'hidden'
+					: 'inline'} md:inline hover:underline underline-offset-4">{siteName}</a
+			>
 			{#if $userStore.type == 'admin'}
 				<SiteSettingBtn on:click={() => toggleForm('siteSetting')} />
 			{/if}
@@ -190,7 +194,7 @@
 				{#if $userStore.type == 'user'}
 					<CookiesStatusButton />
 				{/if}
-        <UserMessageButton />
+				<UserMessageButton />
 				<button
 					class="flex gap-1 items-center
 					border border-sky-700 dark:border-sky-100
@@ -216,5 +220,8 @@
 </nav>
 <UserProfile bind:this={userProfile} />
 <CookiesManageForm bind:this={cookieManage} on:searchUser={(e) => handleSearchUser(e.detail)} />
-<UserManageForm bind:this={userManage} on:searchUserAllCookies={(e) => handleSearchUserAllCookies(e.detail)} />
+<UserManageForm
+	bind:this={userManage}
+	on:searchUserAllCookies={(e) => handleSearchUserAllCookies(e.detail)}
+/>
 <SiteSettingForm bind:this={siteSetting} />

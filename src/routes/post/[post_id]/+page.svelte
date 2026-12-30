@@ -98,8 +98,7 @@
 		// 如果已经在最后一页，则只需增加那一串内容即可，无需再请求整个
 		if ($boardStore.comment_from > $boardStore.comment_total) {
 			const newComment = await $getSingleCommentMutation.mutateAsync(commentId);
-			let { id, name, email, title, comment_time, content, cookies_content } =
-				newComment;
+			let { id, name, email, title, comment_time, content, cookies_content } = newComment;
 
 			comments.push({
 				id,
@@ -260,15 +259,15 @@
 
 <div class="px-2 md:px-0 grow container m-auto">
 	<div class="mt-4 empty:h-[2rem]">
-			{#if $boardStore.boardUrl != null}
+		{#if $boardStore.boardUrl != null}
 			<a href={`/board/${$boardStore.boardUrl}`}>
 				<PrimaryBtn>
 					<BackIcon />
 					<span>返回版块</span>
 				</PrimaryBtn>
 			</a>
-			{/if}
-		</div>
+		{/if}
+	</div>
 	<div
 		class="rounded-md bg-slate-100 dark:bg-sky-700 px-4 py-2 mt-2 shadow-inner"
 		id="id-{data.post.id}"
@@ -291,8 +290,7 @@
 			</p>
 			<p>
 				{#if $userStore.type == 'admin' || isUserEditable(data.post.cookies_content, data.post.status)}
-					<SuperOperationBtn
-						on:click={() => openEditForm(data.post, `post_${data.post.id}`)}
+					<SuperOperationBtn on:click={() => openEditForm(data.post, `post_${data.post.id}`)}
 						>编辑</SuperOperationBtn
 					>
 				{/if}
@@ -351,8 +349,7 @@
 						>
 					{/if}
 					{#if $userStore.type == 'admin' || isUserEditable(comment.cookies_content, data.post.status)}
-						<SuperOperationBtn
-							on:click={() => openEditForm(comment, `comment_${comment.id}`)}
+						<SuperOperationBtn on:click={() => openEditForm(comment, `comment_${comment.id}`)}
 							>编辑</SuperOperationBtn
 						>
 					{/if}

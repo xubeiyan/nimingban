@@ -15,7 +15,7 @@
 	<slot />
 	{#if hintText != null}
 		<div
-			class="invisible group-hover:visible shadow-md {shadowStyle} text-nowrap 
+			class="invisible group-hover:visible shadow-md {shadowStyle} text-nowrap
 			px-2 py-1 absolute {bgStyle} top-[100%] mt-2 rounded-md"
 		>
 			<div

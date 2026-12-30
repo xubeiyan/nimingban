@@ -12,8 +12,7 @@
 	export let status = 'disable';
 
 	$: placeStyle = status == 'disable' ? '' : 'translate-x-[100%]';
-	$: bgStyle =
-		status == 'disable' ? 'bg-red-100 dark:bg-red-700' : 'bg-lime-100 dark:bg-lime-600';
+	$: bgStyle = status == 'disable' ? 'bg-red-100 dark:bg-red-700' : 'bg-lime-100 dark:bg-lime-600';
 
 	let loading = false;
 

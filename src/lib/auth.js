@@ -92,6 +92,6 @@ export const getJWTSecretDB = async (dbconn) => {
 
 	return {
 		secret: jwtSecret,
-		expire_minute: jwtExpireMinute,
+		expire_minute: jwtExpireMinute
 	};
 };

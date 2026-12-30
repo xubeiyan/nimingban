@@ -1,7 +1,7 @@
 <svg
 	width="1.5em"
 	height="1.5em"
-    class="fill-slate-800 dark:fill-slate-100"
+	class="fill-slate-800 dark:fill-slate-100"
 	viewBox="0 -12 158 158"
 	xmlns="http://www.w3.org/2000/svg"
 >
