@@ -50,8 +50,8 @@
 		imageNames: [],
 		// 回复某串的部分
 		commentReplyContent: null,
-    // 回复串的CommentID
-    commentReplyId: null,
+		// 回复串的CommentID
+		commentReplyId: null
 	};
 
 	let attachedFileList = [];
@@ -243,7 +243,7 @@
 			if (params.reply != undefined) {
 				// 回复评论
 				post.commentReplyContent = params.reply;
-        post.commentReplyId = params.replyId;
+				post.commentReplyId = params.replyId;
 			} else {
 				// 回复串
 				post.commentReplyContent = null;

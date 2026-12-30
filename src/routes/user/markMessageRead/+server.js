@@ -12,38 +12,37 @@ export const POST = async ({ request, locals }) => {
 		return json(authRes);
 	}
 
-  const userName = authRes.username;
+	const userName = authRes.username;
 
-  const { msgId } = await request.json();
+	const { msgId } = await request.json();
 
-  const query = {
-    text: `SELECT 1
+	const query = {
+		text: `SELECT 1
       FROM messages AS m
       INNER JOIN "user" AS u
       ON u.id = m.to_user_id AND u.username = $1 
       WHERE m.id = $2`,
-    values: [userName, msgId]
-  }
+		values: [userName, msgId]
+	};
 
-  const result = await dbconn.query(query);
-  if (result.rowCount != 1) {
-    return json({
-      type: "error",
-      errorCode: "MSG_ID_BELONG_USER_MISMATH",
-    });
-  }
+	const result = await dbconn.query(query);
+	if (result.rowCount != 1) {
+		return json({
+			type: 'error',
+			errorCode: 'MSG_ID_BELONG_USER_MISMATH'
+		});
+	}
 
-  const updateQuery = {
-    text: `UPDATE messages
+	const updateQuery = {
+		text: `UPDATE messages
       SET msg_status = 'read'
       WHERE id = $1`,
-    values: [msgId],
-  }
+		values: [msgId]
+	};
 
-  await dbconn.query(updateQuery);
+	await dbconn.query(updateQuery);
 
-  return json({
-    type: 'ok',
-  });
-}
-
+	return json({
+		type: 'ok'
+	});
+};

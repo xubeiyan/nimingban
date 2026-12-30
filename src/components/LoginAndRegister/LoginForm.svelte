@@ -105,6 +105,11 @@
 		if (res.type == 'OK') {
 			const { username, type, createTime, token, cookies } = res.user;
 
+			const cookiesWithUnread = cookies.map((c) => ({
+				...c,
+				unread_msg_count: 0
+			}));
+
 			let usingCookie =
 				cookies.length > 0
 					? { content: cookies[0].content, unreadMsgCount: 0 }
@@ -115,7 +120,7 @@
 				createTime,
 				type,
 				token,
-				cookies,
+				cookies: cookiesWithUnread,
 				usingCookie
 			});
 
@@ -127,7 +132,7 @@
 					createTime,
 					type,
 					token,
-					cookies,
+					cookies: cookiesWithUnread,
 					usingCookie
 				})
 			);

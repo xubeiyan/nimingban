@@ -85,6 +85,9 @@
 
 	// 使用某个cookies
 	const useCookies = (cookie) => {
+		if (cookie.unread_msg_count == undefined) {
+			cookie.unread_msg_count = 0;
+		}
 		userStore.update((u) => ({
 			...u,
 			usingCookie: { content: cookie.content, unreadMsgCount: cookie.unread_msg_count }
