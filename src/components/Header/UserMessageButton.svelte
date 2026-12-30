@@ -16,7 +16,7 @@
 				};
 			}
 
-			const res = await fetch(`user/getMessages`, {
+			const res = await fetch(`/user/getMessages`, {
 				method: 'GET',
 				headers
 			});

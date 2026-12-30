@@ -8,6 +8,7 @@ import { generatePlaceholder } from '$lib/utils.js';
 
 import { CONTENT_MIN_LENGTH } from '$env/static/private';
 
+// 发表回复串
 export const POST = async ({ locals, params, request }) => {
 	const { dbconn } = locals;
 	const { secret: jwt } = await getJWTSecretDB(dbconn);
@@ -38,7 +39,7 @@ export const POST = async ({ locals, params, request }) => {
         "extra": null
     }
 	*/
-	if (cookies == null) {
+	if (cookies.content == undefined || cookies.content == null) {
 		return json({
 			type: 'error',
 			errorCode: 'WRONG_COOKIES',
@@ -47,7 +48,11 @@ export const POST = async ({ locals, params, request }) => {
 	}
 
 	// 验证cookie
-	const cookies_result = await validCookies({ dbconn, cookies, authUsername: authRes.username });
+	const cookies_result = await validCookies({
+    dbconn, 
+    cookies: cookies.content, 
+    authUsername: authRes.username
+  });
 
 	if (cookies_result.type == 'error') {
 		return json(cookies_result);
@@ -146,6 +151,10 @@ export const POST = async ({ locals, params, request }) => {
 
 		await dbconn.query(updateImageQuery);
 	}
+
+  // 根据
+  //
+  // 返回 json 结果
 	return json({
 		type: 'ok',
 		commentId: commentId
