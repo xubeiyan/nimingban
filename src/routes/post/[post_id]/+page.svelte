@@ -196,25 +196,26 @@
 
 	// 当前用户可否编辑串或回复
 	const isUserEditable = (cookies, postStatus) => {
-		const usingCookie = $userStore.usingCookie;
+		if ($userStore.usingCookie == undefined) return false;
+		const usingCookie = $userStore.usingCookie.content;
 		if (usingCookie == cookies && postStatus == 'repliable') return true;
 		return false;
 	};
 
-  // 平滑滚动到hash指定帖子
-  const scrollToHash = () => {
-    const hash = window.location.hash;
-    if (!hash) return;
+	// 平滑滚动到hash指定帖子
+	const scrollToHash = () => {
+		const hash = window.location.hash;
+		if (!hash) return;
 
-    const targetId = decodeURIComponent(hash.slice(1));
-    const targetElement = document.getElementById(targetId);
+		const targetId = decodeURIComponent(hash.slice(1));
+		const targetElement = document.getElementById(targetId);
 
-    if (targetElement == undefined) return;
-    targetElement.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
+		if (targetElement == undefined) return;
+		targetElement.scrollIntoView({
+			behavior: 'smooth',
+			block: 'start'
+		});
+	};
 
 	afterNavigate(() => {
 		// 跳转到非串页面时不进行请求
@@ -249,9 +250,9 @@
 		}
 	});
 
-  afterUpdate(() => {
-    scrollToHash();
-  });
+	afterUpdate(() => {
+		scrollToHash();
+	});
 
 	onMount(() => {
 		// 增加observer使其能够在滚动到页面底部时触发新的请求
