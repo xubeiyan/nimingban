@@ -26,7 +26,6 @@ export const POST = async ({ request, locals }) => {
   }
 
   const result = await dbconn.query(query);
-  console.log(result)
   if (result.rowCount != 1) {
     return json({
       type: "error",
