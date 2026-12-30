@@ -15,6 +15,7 @@
 	import CookiesStatusButton from './Header/CookiesStatusButton.svelte';
 	import UserMessageButton from './Header/UserMessageButton.svelte';
 	import UserProfile from './UserProfile.svelte';
+  import MessageBox from './MessageBox.svelte';
 	import UserManageBtn from './Header/UserManageBtn.svelte';
 	import CookiesManageBtn from './Header/CookiesManageBtn.svelte';
 	import CookiesManageForm from './Header/CookiesManageForm.svelte';
@@ -66,9 +67,16 @@
 		userProfile.openDialog();
 	};
 
+  // 显示消息盒子
+  const openMessageBox = () => {
+    if (messageBox == null) return;
+    messageBox.openDialog();
+  };
+
 	let cookieManage = null;
 	let userManage = null;
 	let siteSetting = null;
+  let messageBox = null;
 
 	// 打开指定的表单（参数设置，用户管理，饼干管理）
 	const toggleForm = (name) => {
@@ -194,7 +202,7 @@
 				{#if $userStore.type == 'user'}
 					<CookiesStatusButton />
 				{/if}
-				<UserMessageButton />
+				<UserMessageButton on:click={openMessageBox} />
 				<button
 					class="flex gap-1 items-center
 					border border-sky-700 dark:border-sky-100
@@ -225,3 +233,4 @@
 	on:searchUserAllCookies={(e) => handleSearchUserAllCookies(e.detail)}
 />
 <SiteSettingForm bind:this={siteSetting} />
+<MessageBox bind:this={messageBox} />

@@ -169,7 +169,7 @@ export const POST = async ({ locals, params, request }) => {
         ON c.id = p.poster_cookies_id
         INNER JOIN "user" AS u
         ON u.id = c.belong_user_id
-        WHERE cm.id = $1
+        WHERE p.id = $1
         LIMIT 1
       `,
       values: [postId]
@@ -203,7 +203,9 @@ export const POST = async ({ locals, params, request }) => {
   // 如果回复的用户名不同则发消息(插入一条记录)
   if (replyToUsername != authRes.username) {
     const msgContent = {
-      cookies,
+      replyer_cookies: cookies,
+      post_id: postId,
+      reply_comment_id: commentId,
     }
     const query = {
       text: `INSERT INTO messages

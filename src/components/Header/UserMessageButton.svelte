@@ -52,6 +52,7 @@
 	class="flex gap-1 items-center
   bg-teal-200 hover:bg-teal-300 dark:bg-teal-700 hover:dark:bg-teal-600
   rounded-md px-2 h-[2em]"
+  on:click
 >
 	<MessageIcon />
 	{$userStore.usingCookie.unreadMsgCount > 0 ? $userStore.usingCookie.unreadMsgCount : ''}
