@@ -28,8 +28,12 @@ export const POST = async ({ locals, params, request }) => {
 	}
 
 	const jsonData = await request.json();
-	// 获取 发帖用户名，邮件，标题，内容，饼干，图片的名称, 回复的评论的内容
-	let { name, email, title, content, cookies, imageNames = [], commentReplyContent } = jsonData;
+	// 获取 发帖用户名，邮件，标题，内容，饼干，图片的名称,
+  // 回复的内容和回复ID
+	let {
+    name, email, title, content, cookies, imageNames = [], 
+    commentReplyContent, commentReplyId
+  } = jsonData;
 
 	/* 
 	// 未提供cookies字段
@@ -39,7 +43,7 @@ export const POST = async ({ locals, params, request }) => {
         "extra": null
     }
 	*/
-	if (cookies.content == undefined || cookies.content == null) {
+	if (cookies == null) {
 		return json({
 			type: 'error',
 			errorCode: 'WRONG_COOKIES',
@@ -50,7 +54,7 @@ export const POST = async ({ locals, params, request }) => {
 	// 验证cookie
 	const cookies_result = await validCookies({
     dbconn, 
-    cookies: cookies.content, 
+    cookies, 
     authUsername: authRes.username
   });
 
@@ -152,8 +156,66 @@ export const POST = async ({ locals, params, request }) => {
 		await dbconn.query(updateImageQuery);
 	}
 
-  // 根据
-  //
+  // 根据请求里的 commentReplyContent 内容获取回复的串还是回复
+  let replyToUserId = null;
+  let replyToUsername = '';
+  let replyToCookie = '';
+  if (commentReplyContent == null) {
+    // 获取帖子ID对应的用户和饼干
+    const getPostUserAndCookiesQuery = {
+      text: `SELECT u.id, u.username, c.content AS cookie_content
+        FROM post AS p
+        INNER JOIN cookies AS c
+        ON c.id = p.poster_cookies_id
+        INNER JOIN "user" AS u
+        ON u.id = c.belong_user_id
+        WHERE cm.id = $1
+        LIMIT 1
+      `,
+      values: [postId]
+    }
+
+    const result = await dbconn.query(getPostUserAndCookiesQuery);
+    replyToUserId = result.rows[0].id;
+    replyToUsername = result.rows[0].username;
+    replyToCookie = result.rows[0].cookie_content;
+
+  } else {
+    // 获取回复串ID对应的用户和饼干
+    const getCommentUserAndCookiesQuery = {
+      text: `SELECT u.id, u.username, c.content AS cookie_content
+        FROM comment AS cm
+        INNER JOIN cookies AS c
+        ON c.id = cm.poster_cookies_id
+        INNER JOIN "user" AS u
+        ON u.id = c.belong_user_id
+        WHERE cm.id = $1
+        LIMIT 1
+      `,
+      values: [commentReplyId]
+    }
+    const result = await dbconn.query(getCommentUserAndCookiesQuery);
+    replyToUserId = result.rows[0].id;
+    replyToUsername = result.rows[0].username;
+    replyToCookie = result.rows[0].cookie_content;  
+  }
+
+  // 如果回复的用户名不同则发消息(插入一条记录)
+  if (replyToUsername != authRes.username) {
+    const msgContent = {
+      cookies,
+    }
+    const query = {
+      text: `INSERT INTO messages
+        (to_user_id, to_cookies, extra)
+        VALUES
+        ($1, $2, $3)`,
+      values: [replyToUserId, replyToCookie, JSON.stringify(msgContent)]
+    }
+
+    await dbconn.query(query);
+  }
+  
   // 返回 json 结果
 	return json({
 		type: 'ok',

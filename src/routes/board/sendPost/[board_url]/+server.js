@@ -38,7 +38,7 @@ export async function POST({ locals, request, params }) {
 	// 验证cookie
 	const cookies_result = await validCookies({ 
     dbconn, 
-    cookies: cookies.content, 
+    cookies, 
     authUsername: authRes.username 
   });
 

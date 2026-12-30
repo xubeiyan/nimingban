@@ -49,7 +49,9 @@
 		cookies: null,
 		imageNames: [],
 		// 回复某串的部分
-		commentReplyContent: null
+		commentReplyContent: null,
+    // 回复串的CommentID
+    commentReplyId: null,
 	};
 
 	let attachedFileList = [];
@@ -140,7 +142,7 @@
 	const sendPostMutation = createMutation({
 		mutationFn: async () => {
 			// 有usingCookies则附上
-			const usingCookies = $userStore.usingCookie;
+			const usingCookies = $userStore.usingCookie.content;
 			if (usingCookies != null) {
 				post.cookies = usingCookies;
 			}
@@ -241,6 +243,7 @@
 			if (params.reply != undefined) {
 				// 回复评论
 				post.commentReplyContent = params.reply;
+        post.commentReplyId = params.replyId;
 			} else {
 				// 回复串
 				post.commentReplyContent = null;
