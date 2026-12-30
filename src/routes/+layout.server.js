@@ -6,11 +6,11 @@ export const load = async ({ locals }) => {
 
 	const { dbconn } = locals;
 
-    let defaultReturn = {
+	let defaultReturn = {
 		siteName,
 		forums: [],
 		pkgVersion: npm_package_version
-	}
+	};
 
 	// 如果没有数据库连接则直接返回
 	if (dbconn == undefined) {

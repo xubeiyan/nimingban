@@ -10,7 +10,7 @@
 	$: realUrl = inSketch ? '/attach_placeholder.png' : url;
 
 	$: centerImage = title != '' && title != null;
-	$: centerImageStyle = centerImage ? 'items-center': '';
+	$: centerImageStyle = centerImage ? 'items-center' : '';
 
 	const fullScreenView = (url) => {
 		// TODO: 打开一个大窗口查看图片

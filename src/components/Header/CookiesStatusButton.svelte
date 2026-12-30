@@ -9,8 +9,6 @@
 	import { createMutation } from '@tanstack/svelte-query';
 	import SingleCookie from './CookiesStatusButton/SingleCookie.svelte';
 
-	let usingCookies = null;
-
 	// 获取饼干状态
 	let lastGetCookies = {
 		status: 'idle',
@@ -38,11 +36,10 @@
 
 	onMount(() => {
 		if ($userStore.usingCookie == undefined) return;
-		usingCookies = $userStore.usingCookie;
 	});
 
-	$: slotWidth = usingCookies == null ? 'w-[10em]' : 'w-full';
-	$: statusBtnWidth = usingCookies == null ? '' : 'w-[8em]';
+	$: slotWidth = $userStore.usingCookie.content == null ? 'w-[10em]' : 'w-full';
+	$: statusBtnWidth = $userStore.usingCookie.content == null ? '' : 'w-[8em]';
 
 	const getNewCookies = async () => {
 		const res = await $getNewCookiesMuation.mutateAsync();
@@ -87,12 +84,11 @@
 	};
 
 	// 使用某个cookies
-	const useCookies = (cookies) => {
+	const useCookies = (cookie) => {
 		userStore.update((u) => ({
 			...u,
-			usingCookie: cookies
+			usingCookie: { content: cookie.content, unreadMsgCount: cookie.unread_msg_count }
 		}));
-		usingCookies = cookies;
 		// 写入localStorage
 		window.localStorage.setItem('user', JSON.stringify($userStore));
 	};
@@ -103,8 +99,8 @@
     h-[2em] {statusBtnWidth} px-2 flex justify-center gap-1 items-center"
 >
 	<CookiesIcon />
-	{#if usingCookies != null}
-		<span>{usingCookies}</span>
+	{#if $userStore.usingCookie.content != null}
+		<span>{$userStore.usingCookie.content}</span>
 	{/if}
 	<div
 		class="invisible group-hover:visible
@@ -114,10 +110,10 @@
 	>
 		{#each $userStore.cookies as c}
 			<SingleCookie
-				using={usingCookies == c.content}
+				using={$userStore.usingCookie.content == c.content}
 				content={c.content}
 				disable={c.status != 'enable'}
-				on:click={() => useCookies(c.content)}
+				on:click={() => useCookies(c)}
 			/>
 		{/each}
 		{#if $userStore.cookies.length < 5}

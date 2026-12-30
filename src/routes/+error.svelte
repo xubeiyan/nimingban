@@ -17,7 +17,11 @@
 			</div>
 		</details>
 		<div class="mt-4">
-			<a href="/" class="inline-block bg-sky-200/80 hover:bg-sky-200 dark:bg-sky-600/80 dark:hover:bg-sky-600 px-4 py-2 rounded-md">返回首页</a>
+			<a
+				href="/"
+				class="inline-block bg-sky-200/80 hover:bg-sky-200 dark:bg-sky-600/80 dark:hover:bg-sky-600 px-4 py-2 rounded-md"
+				>返回首页</a
+			>
 		</div>
 	</div>
 	<div></div>

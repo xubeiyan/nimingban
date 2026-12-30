@@ -61,7 +61,7 @@ export const POST = async ({ request, locals }) => {
 		return json({
 			type: 'ok',
 			user: {
-                id: user_id,
+				id: user_id,
 				temp_pass: null
 			}
 		});

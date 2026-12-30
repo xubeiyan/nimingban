@@ -1,10 +1,10 @@
 <script>
-  import MarkdownIcon from '$svgIcon/markdown.svelte';
+	import MarkdownIcon from '$svgIcon/markdown.svelte';
 
 	import ExchangeIcon from '$svgIcon/exchange.svelte';
 
 	import MarkdownContent from './NewPostForm/MarkdownContent.svelte';
-	
+
 	import InlineInput from './NewPostForm/InlineInput.svelte';
 	import MutilineContent from './NewPostForm/MutilineContent.svelte';
 	import CloseBtn from './NewPostForm/CloseBtn.svelte';
@@ -23,12 +23,12 @@
 
 	import { createEventDispatcher } from 'svelte';
 	import IconStatusBtn from './NewPostForm/IconStatusBtn.svelte';
-	
+
 	import AttachPart from './NewPostForm/AttachPart.svelte';
 
 	const dispatch = createEventDispatcher();
 
-  // 发送框的类型 post=发新串 edit=编辑串 commet=回复串
+	// 发送框的类型 post=发新串 edit=编辑串 commet=回复串
 	let type = 'post';
 	// 编辑串或评论时的id
 	export let postId = null;
@@ -46,10 +46,12 @@
 		email: null,
 		title: null,
 		content: null,
-    cookies: null,
-    imageNames: [],
+		cookies: null,
+		imageNames: [],
 		// 回复某串的部分
-		commentReplyContent: null
+		commentReplyContent: null,
+    // 回复串的CommentID
+    commentReplyId: null,
 	};
 
 	let attachedFileList = [];
@@ -63,22 +65,22 @@
 	// 串插入图片
 	const handleInsertUploadedImageToPost = (path) => {
 		const imageMarkdown = `![](${path})\n`;
-    if (post.content == null) {
-      post.content = imageMarkdown;
-    } else {
-      post.content += imageMarkdown;
-    }
+		if (post.content == null) {
+			post.content = imageMarkdown;
+		} else {
+			post.content += imageMarkdown;
+		}
 	};
 
-  // 更新 post.imageNames 字段
-  const handleUpdateImageNames = (names) => {
-    post.imageNames = names;
-  }
+	// 更新 post.imageNames 字段
+	const handleUpdateImageNames = (names) => {
+		post.imageNames = names;
+	};
 
 	// 发送按钮状态
 	let sendBtnStatus = 'idle';
 
-  // 发送串
+	// 发送串
 	const sendPost = async () => {
 		const res = await $sendPostMutation.mutateAsync();
 
@@ -86,7 +88,7 @@
 		if (res.type == 'error') {
 			const verb = type == 'post' ? '发串' : '回复串';
 			if (res.errorCode == 'BEYOND_MAX_UPLAD_IMAGE_COUNT') {
-				sendResponseError =  `上传图片数超出了限制`;
+				sendResponseError = `上传图片数超出了限制`;
 			} else if (res.errorCode == 'IMAGE_FORMAT_NOT_ALLOW') {
 				sendResponseError = `图片 ${json.errorDetail.filenames.join(', ')} 不是允许上传的格式`;
 			} else if (res.errorCode == 'IMAGE_OVERSIZE') {
@@ -96,13 +98,13 @@
 			} else if (res.errorCode == 'NO_AUTHORIZATION_HEADER') {
 				sendResponseError = `${verb}需要登录且拥有饼干`;
 			} else if (['COOKIES_MALFORM', 'INVALID_AUTHORIZATION_HEADER'].includes(res.errorCode)) {
-				sendResponseError =  `认证字段不正确`;
+				sendResponseError = `认证字段不正确`;
 			} else if (res.errorCode == 'AUTHORIZATION_EXPIRE') {
-				sendResponseError =  `需要退出后重新登录`;
+				sendResponseError = `需要退出后重新登录`;
 			} else if (res.errorCode == 'WRONG_COOKIES') {
-				sendResponseError =  `当前饼干: "${$userStore.usingCookie}" 无法${verb}`;
+				sendResponseError = `当前饼干: "${$userStore.usingCookie}" 无法${verb}`;
 			} else if (res.errorCode == 'POST_TOO_FAST') {
-				sendResponseError =  `${verb}太快了，请等待 ${res.extra} 秒后重试`;
+				sendResponseError = `${verb}太快了，请等待 ${res.extra} 秒后重试`;
 			} else if (res.errorCode == 'OPERATION_NOT_ALLOWED') {
 				sendResponseError = `当前用户不允许编辑串或回复`;
 			} else if (res.errorCode == 'POST_OR_COMMENT_ID_INVALID') {
@@ -140,9 +142,9 @@
 	const sendPostMutation = createMutation({
 		mutationFn: async () => {
 			// 有usingCookies则附上
-			const usingCookies = $userStore.usingCookie;
+			const usingCookies = $userStore.usingCookie.content;
 			if (usingCookies != null) {
-			  post.cookies = usingCookies;
+				post.cookies = usingCookies;
 			}
 
 			sendBtnStatus = 'sending';
@@ -188,11 +190,11 @@
 		}
 	});
 
-  // 发送结果
+	// 发送结果
 	let sendResponseError = null;
-  const handleSetUploadImageErr = (text) => {
-    sendResponseError = text
-  }
+	const handleSetUploadImageErr = (text) => {
+		sendResponseError = text;
+	};
 
 	let multiLineContentOriginalPos = true;
 	$: orderStyle = multiLineContentOriginalPos ? '' : 'flex-row-reverse';
@@ -200,7 +202,7 @@
 	const toggleEditPosition = () => {
 		multiLineContentOriginalPos = !multiLineContentOriginalPos;
 	};
-	
+
 	let expand = false;
 
 	// 展开编辑区
@@ -241,6 +243,7 @@
 			if (params.reply != undefined) {
 				// 回复评论
 				post.commentReplyContent = params.reply;
+        post.commentReplyId = params.replyId;
 			} else {
 				// 回复串
 				post.commentReplyContent = null;
@@ -357,13 +360,14 @@
 				</div>
 			{/if}
 		</div>
-    <AttachPart
-      type={type}
-      postID={postId}
-      on:setUploadImageErr={e => handleSetUploadImageErr(e.detail.text)}
-      on:updateImageNames={e => handleUpdateImageNames(e.detail.imageNames)}
-      on:insertImageToPost={(e) => handleInsertUploadedImageToPost(e.detail.path)}/>
-    <div class="mt-6 flex justify-end items-center gap-4">
+		<AttachPart
+			{type}
+			postID={postId}
+			on:setUploadImageErr={(e) => handleSetUploadImageErr(e.detail.text)}
+			on:updateImageNames={(e) => handleUpdateImageNames(e.detail.imageNames)}
+			on:insertImageToPost={(e) => handleInsertUploadedImageToPost(e.detail.path)}
+		/>
+		<div class="mt-6 flex justify-end items-center gap-4">
 			{#if sendResponseError != null}
 				<span class="border border-red-400 text-red-600 dark:text-red-300 rounded-md px-2"
 					>{sendResponseError}</span

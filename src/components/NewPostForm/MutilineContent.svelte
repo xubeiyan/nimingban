@@ -33,7 +33,7 @@
 <style>
 	.grow-wrap {
 		--x-padding: 0.5rem;
-		--y-padding: 0.25rem
+		--y-padding: 0.25rem;
 	}
 
 	.grow-wrap::after {

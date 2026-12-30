@@ -1,6 +1,6 @@
 // 验证发送串和回复串的字段
 import { MAX_UPLOAD_IMAGE_COUNT, MAX_SINGLE_IMAGE_SIZE } from '$env/static/private';
-import { generatePlaceholder } from "$lib/utils.js";
+import { generatePlaceholder } from '$lib/utils.js';
 
 // 验证cookie字段
 const validCookies = async ({ dbconn, cookies, authUsername }) => {
@@ -123,26 +123,26 @@ const validateImages = async ({ dbconn, imageNames = [] }) => {
 		};
 	}
 
-  const placeholder = generatePlaceholder(1, imageNames.length)
+	const placeholder = generatePlaceholder(1, imageNames.length);
 
-  const query = {
-    text: `SELECT
+	const query = {
+		text: `SELECT
       COUNT(*) AS count
     FROM
       post_comment_image
     WHERE
       id IN (${placeholder})
     `,
-    values: imageNames
-  }
+		values: imageNames
+	};
 
-  const result = await dbconn.query(query)
-  if (result.rows[0].count != imageNames.length) {
-    return {
-      type: 'error',
-      errorCode: 'INVALID_IMAGE_NAMES'
-    }
-  }
+	const result = await dbconn.query(query);
+	if (result.rows[0].count != imageNames.length) {
+		return {
+			type: 'error',
+			errorCode: 'INVALID_IMAGE_NAMES'
+		};
+	}
 
 	return {
 		type: 'ok'

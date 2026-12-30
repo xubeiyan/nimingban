@@ -26,25 +26,25 @@ export const POST = async ({ request, locals }) => {
 	let partSql = [];
 	let params = [];
 
-	if (username != null && username != "") {
+	if (username != null && username != '') {
 		params.push(username);
-		partSql.push("username = ?")
+		partSql.push('username = ?');
 	}
 
-	if (start_date != null && start_date != "") {
-		params.push(start_date)
-		partSql.push("create_timestamp >= TO_TIMESTAMP(?, 'YYYY-MM-DD HH24:MI:SS')")
+	if (start_date != null && start_date != '') {
+		params.push(start_date);
+		partSql.push("create_timestamp >= TO_TIMESTAMP(?, 'YYYY-MM-DD HH24:MI:SS')");
 	}
 
-	if (end_date != null && end_date != "") {
-		params.push(end_date)
-		partSql.push("create_timestamp <= to_timestamp(?, 'YYYY-MM-DD HH24:MI:SS')")
+	if (end_date != null && end_date != '') {
+		params.push(end_date);
+		partSql.push("create_timestamp <= to_timestamp(?, 'YYYY-MM-DD HH24:MI:SS')");
 	}
 
 	// 垃圾node-postgres，只支持$1, $2，可变数量的参数还只能手动替换
 	// 将?替换为对应的$1$2
 	for (let i = 0; i < partSql.length; ++i) {
-		partSql[i] = partSql[i].replace("?", `$${i+1}`)
+		partSql[i] = partSql[i].replace('?', `$${i + 1}`);
 	}
 
 	let sql = `
@@ -53,13 +53,13 @@ export const POST = async ({ request, locals }) => {
           to_char(create_timestamp, 'YYYY-MM-DD HH24:MI:SS') AS create_time 
         FROM 
 		  "user" 
-		${partSql.length > 0 ? "WHERE" : ""}
-		  ${partSql.join(" AND ")}
+		${partSql.length > 0 ? 'WHERE' : ''}
+		  ${partSql.join(' AND ')}
 		ORDER BY 
 		  create_timestamp DESC
-		LIMIT 20`
+		LIMIT 20`;
 
-    // console.log(sql);
+	// console.log(sql);
 
 	let userSeachQuery = {
 		text: sql,

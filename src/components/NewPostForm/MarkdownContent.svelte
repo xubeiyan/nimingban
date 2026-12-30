@@ -199,11 +199,11 @@
 			 * 0 & 1 & 0 \\
 			 * 0 & 0 & 1
 			 * \end{pmatrix}$$
-			*/
+			 */
 			// 一行的
 			if (line.length > 4 && line.slice(0, 2) == '$$' && line.slice(-2) == '$$') {
 				const katexMathObj = katexMathLexer(line.slice(2, -2), false);
-                result.children.push(katexMathObj);
+				result.children.push(katexMathObj);
 				continue;
 			}
 
@@ -219,8 +219,8 @@
 
 			// 如果结束为$$且inFormula成立
 			if (line.length > 2 && line.slice(-2) == '$$' && inFormula) {
-				inFormula = false
-				formulaTemp.push(line.slice(0, -2))
+				inFormula = false;
+				formulaTemp.push(line.slice(0, -2));
 				const katexMathObj = katexMathLexer(formulaTemp.join('\n').slice(2), false);
 				result.children.push(katexMathObj);
 				formulaTemp = [];
@@ -807,7 +807,7 @@
 		{:else if one.type == 'sample'}
 			<Samp children={one.children} />
 		{:else if one.type == 'katexmath_block'}
-			<KatexMath math={one.content} displayMode/>
+			<KatexMath math={one.content} displayMode />
 		{/if}
 	{/each}
 </div>

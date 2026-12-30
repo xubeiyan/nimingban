@@ -32,7 +32,7 @@ export const GET = async ({ locals, request }) => {
 
 	if (request.rowCount == 0) {
 		return json({
-      type: 'ok',
+			type: 'ok',
 			forums: []
 		});
 	}
@@ -45,7 +45,7 @@ export const GET = async ({ locals, request }) => {
 	}));
 
 	return json({
-    type: 'ok',
+		type: 'ok',
 		forums
 	});
 };

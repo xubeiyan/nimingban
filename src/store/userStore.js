@@ -5,5 +5,5 @@ export const userStore = writable({
 	type: null,
 	token: null,
 	cookies: [],
-	usingCookie: null,
+	usingCookie: null
 });

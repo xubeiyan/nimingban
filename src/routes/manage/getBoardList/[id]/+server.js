@@ -3,7 +3,7 @@ import { JWTAuth, getJWTSecretDB } from '$lib/auth';
 
 export const GET = async ({ locals, request, params }) => {
 	const { dbconn } = locals;
-	
+
 	const { secret: jwt } = await getJWTSecretDB(dbconn);
 	const authRes = JWTAuth(request, jwt);
 

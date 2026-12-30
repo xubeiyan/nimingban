@@ -29,7 +29,9 @@
 </script>
 
 <div class="relative">
-	<div class="rounded-md shadow-inner focus-within:shadow-slate-300 bg-slate-100 dark:bg-sky-950 px-2 py-0.5 w-full flex justify-between">
+	<div
+		class="rounded-md shadow-inner focus-within:shadow-slate-300 bg-slate-100 dark:bg-sky-950 px-2 py-0.5 w-full flex justify-between"
+	>
 		{#if isPending}
 			<div class="flex items-center gap-1">
 				<LoadingIcon />
@@ -39,7 +41,12 @@
 			<span class="rounded-md">{inputOption.label}</span>
 			<button on:click={clearFilledValue}><TrashIcon size="1.5em" /></button>
 		{:else}
-			<input {placeholder} bind:value={inputValue} name="board_name" class="bg-transparent w-full outline-none" />
+			<input
+				{placeholder}
+				bind:value={inputValue}
+				name="board_name"
+				class="bg-transparent w-full outline-none"
+			/>
 		{/if}
 	</div>
 	<div
@@ -48,8 +55,9 @@
   divide-y divide-sky-300 dark:divide-cyan-200 {optionStyle}"
 	>
 		{#each filteredOptions as o}
-			<button class="px-2 py-1 bg-sky-200/80 hover:bg-sky-200 dark:bg-sky-800 hover:dark:bg-sky-800/90" on:click={() => fillValue(o)}
-				>{o.label}</button
+			<button
+				class="px-2 py-1 bg-sky-200/80 hover:bg-sky-200 dark:bg-sky-800 hover:dark:bg-sky-800/90"
+				on:click={() => fillValue(o)}>{o.label}</button
 			>
 		{/each}
 	</div>

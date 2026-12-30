@@ -45,7 +45,7 @@
 
 	{#if !blockOpen}
 		<button
-			class="absolute bottom-2 right-2  px-2 py-0.5 rounded-md 
+			class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md
 			shadow-sm shadow-slate-300 dark:shadow-slate-600
 			bg-sky-200/80 hover:bg-sky-200 dark:bg-cyan-500/80 dark:hover:bg-cyan-500"
 			on:click={() => {
@@ -67,59 +67,59 @@
 
 	/* Red */
 	:global(
-			.hljs-variable,
-			.hljs-template-variable,
-			.hljs-tag,
-			.hljs-name,
-			.hljs-selector-id,
-			.hljs-selector-class,
-			.hljs-regexp,
-			.hljs-deletion
-		) {
+		.hljs-variable,
+		.hljs-template-variable,
+		.hljs-tag,
+		.hljs-name,
+		.hljs-selector-id,
+		.hljs-selector-class,
+		.hljs-regexp,
+		.hljs-deletion
+	) {
 		color: #f87171;
 	}
 
 	:global(
-			.dark
-				:is(
-					.hljs-variable,
-					.hljs-template-variable,
-					.hljs-tag,
-					.hljs-name,
-					.hljs-selector-id,
-					.hljs-selector-class,
-					.hljs-regexp,
-					.hljs-deletion
-				)
-		) {
+		.dark
+			:is(
+				.hljs-variable,
+				.hljs-template-variable,
+				.hljs-tag,
+				.hljs-name,
+				.hljs-selector-id,
+				.hljs-selector-class,
+				.hljs-regexp,
+				.hljs-deletion
+			)
+	) {
 		color: #ef4444;
 	}
 
 	/* Orange */
 	:global(
-			.hljs-number,
-			.hljs-built_in,
-			.hljs-literal,
-			.hljs-type,
-			.hljs-params,
-			.hljs-meta,
-			.hljs-link
-		) {
+		.hljs-number,
+		.hljs-built_in,
+		.hljs-literal,
+		.hljs-type,
+		.hljs-params,
+		.hljs-meta,
+		.hljs-link
+	) {
 		color: #fb923c;
 	}
 
 	:global(
-			.dark
-				:is(
-					.hljs-number,
-					.hljs-built_in,
-					.hljs-literal,
-					.hljs-type,
-					.hljs-params,
-					.hljs-meta,
-					.hljs-link
-				)
-		) {
+		.dark
+			:is(
+				.hljs-number,
+				.hljs-built_in,
+				.hljs-literal,
+				.hljs-type,
+				.hljs-params,
+				.hljs-meta,
+				.hljs-link
+			)
+	) {
 		color: #f97316;
 	}
 

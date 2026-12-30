@@ -24,7 +24,7 @@ export const POST = async ({ locals, params, request }) => {
 		});
 	}
 	const jsonData = await request.json();
-  // 获取 发帖用户名，邮件，标题，内容，饼干
+	// 获取 发帖用户名，邮件，标题，内容，饼干
 	const { name, email, title, content, cookies } = jsonData;
 
 	/* 
@@ -93,7 +93,7 @@ export const POST = async ({ locals, params, request }) => {
 			});
 		}
 
-    // 以及验证是否是可回复
+		// 以及验证是否是可回复
 		if (searchResult.rows[0].status != 'repliable') {
 			return json({
 				type: 'error',

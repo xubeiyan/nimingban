@@ -1,6 +1,6 @@
 <script>
 	export let data;
-	import { onMount } from 'svelte';
+	import { onMount, afterUpdate } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 
 	import { createMutation } from '@tanstack/svelte-query';
@@ -98,8 +98,7 @@
 		// 如果已经在最后一页，则只需增加那一串内容即可，无需再请求整个
 		if ($boardStore.comment_from > $boardStore.comment_total) {
 			const newComment = await $getSingleCommentMutation.mutateAsync(commentId);
-			let { id, name, email, title, comment_time, content, cookies_content } =
-				newComment;
+			let { id, name, email, title, comment_time, content, cookies_content } = newComment;
 
 			comments.push({
 				id,
@@ -202,6 +201,21 @@
 		return false;
 	};
 
+  // 平滑滚动到hash指定帖子
+  const scrollToHash = () => {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const targetId = decodeURIComponent(hash.slice(1));
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement == undefined) return;
+    targetElement.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
 	afterNavigate(() => {
 		// 跳转到非串页面时不进行请求
 		const type = window.location.href.split('/').at(-2);
@@ -235,6 +249,10 @@
 		}
 	});
 
+  afterUpdate(() => {
+    scrollToHash();
+  });
+
 	onMount(() => {
 		// 增加observer使其能够在滚动到页面底部时触发新的请求
 		let observer = new IntersectionObserver((entries) => {
@@ -260,15 +278,15 @@
 
 <div class="px-2 md:px-0 grow container m-auto">
 	<div class="mt-4 empty:h-[2rem]">
-			{#if $boardStore.boardUrl != null}
+		{#if $boardStore.boardUrl != null}
 			<a href={`/board/${$boardStore.boardUrl}`}>
 				<PrimaryBtn>
 					<BackIcon />
 					<span>返回版块</span>
 				</PrimaryBtn>
 			</a>
-			{/if}
-		</div>
+		{/if}
+	</div>
 	<div
 		class="rounded-md bg-slate-100 dark:bg-sky-700 px-4 py-2 mt-2 shadow-inner"
 		id="id-{data.post.id}"
@@ -291,8 +309,7 @@
 			</p>
 			<p>
 				{#if $userStore.type == 'admin' || isUserEditable(data.post.cookies_content, data.post.status)}
-					<SuperOperationBtn
-						on:click={() => openEditForm(data.post, `post_${data.post.id}`)}
+					<SuperOperationBtn on:click={() => openEditForm(data.post, `post_${data.post.id}`)}
 						>编辑</SuperOperationBtn
 					>
 				{/if}
@@ -351,8 +368,7 @@
 						>
 					{/if}
 					{#if $userStore.type == 'admin' || isUserEditable(comment.cookies_content, data.post.status)}
-						<SuperOperationBtn
-							on:click={() => openEditForm(comment, `comment_${comment.id}`)}
+						<SuperOperationBtn on:click={() => openEditForm(comment, `comment_${comment.id}`)}
 							>编辑</SuperOperationBtn
 						>
 					{/if}

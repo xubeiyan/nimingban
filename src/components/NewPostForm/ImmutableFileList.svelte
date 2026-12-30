@@ -4,7 +4,7 @@
 	import { createMutation } from '@tanstack/svelte-query';
 	import { createEventDispatcher, onMount } from 'svelte';
 
-  export let postID = "";
+	export let postID = '';
 	let list = [];
 	const dispatch = createEventDispatcher();
 
@@ -24,11 +24,10 @@
 		}
 	});
 
-  onMount(() => {
-    if (postID == "") return;
-    $getImagesFromPostOrCommentMutation.mutate(postID);
-  })
-
+	onMount(() => {
+		if (postID == '') return;
+		$getImagesFromPostOrCommentMutation.mutate(postID);
+	});
 </script>
 
 <div class="flex gap-4 mt-2">

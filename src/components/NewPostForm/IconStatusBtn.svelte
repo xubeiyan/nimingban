@@ -13,7 +13,11 @@
 	$: hintBgStyle = 'bg-slate-200 dark:bg-slate-800';
 </script>
 
-<button type="button" class="group flex justify-center items-center {bgStyle} rounded-md px-2 relative" on:click>
+<button
+	type="button"
+	class="group flex justify-center items-center {bgStyle} rounded-md px-2 relative"
+	on:click
+>
 	<slot />
 	{#if hintText != null}
 		<div
@@ -23,7 +27,7 @@
 			<div
 				class="absolute left-[50%] translate-x-[-50%] top-[-3px] size-2 {hintBgStyle} rotate-45"
 			></div>
-            <span>{hintText}</span>
+			<span>{hintText}</span>
 		</div>
 	{/if}
 </button>

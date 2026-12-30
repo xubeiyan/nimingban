@@ -11,7 +11,7 @@ const config = {
 		alias: {
 			$svgIcon: 'src/assets/svg-icons',
 			$cmpns: 'src/components',
-      $store: 'src/store',
+			$store: 'src/store'
 		},
 		paths: {
 			base: ''
