@@ -2,28 +2,28 @@
 	import MessageIcon from '$svgIcon/message.svelte';
 	import { userStore } from '../../store/userStore';
 
-	import { createMutation } from '@tanstack/svelte-query';
-	import { onMount } from 'svelte';
+  import { onMount } from 'svelte';
+  import { createMutation } from '@tanstack/svelte-query';
 
-	const getMessagesMutation = createMutation({
-		mutationFn: async () => {
-			let headers = {};
+  const getMessagesMutation = createMutation({
+    mutationFn: async () => {
+      let headers = {};
 
-			// 有userStore.token字段则附上
-			if ($userStore.token != null) {
-				headers = {
-					Authorization: `Bearer ${$userStore.token}`
-				};
-			}
+      // 有userStore.token字段则附上
+      if ($userStore.token != null) {
+        headers = {
+          Authorization: `Bearer ${$userStore.token}`
+        };
+      }
 
-			const res = await fetch(`/user/getMessages`, {
-				method: 'GET',
-				headers
-			});
+      const res = await fetch(`/user/getMessages`, {
+        method: 'GET',
+        headers
+      });
 
-			return await res.json();
-		}
-	});
+      return await res.json();
+    }
+  });
 
 	const getUserMessage = async () => {
 		const res = await $getMessagesMutation.mutateAsync();
