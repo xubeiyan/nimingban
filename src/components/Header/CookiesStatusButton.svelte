@@ -87,7 +87,7 @@
 	const useCookies = (cookie) => {
 		userStore.update((u) => ({
 			...u,
-			usingCookie: { content: cookie.content, unreadMsgCount: cookie.unreadMsgCount }
+			usingCookie: { content: cookie.content, unreadMsgCount: cookie.unread_msg_count }
 		}));
 		// 写入localStorage
 		window.localStorage.setItem('user', JSON.stringify($userStore));
